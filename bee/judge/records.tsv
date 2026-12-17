@@ -1,0 +1,10 @@
+# coveringBee's records: for each case of a task, the size of the best known covering design in the La Jolla Covering
+# Repository (https://ljcr.dmgordon.org/), as its frozen copy of 2024-03-04 gives it (Zenodo record 10779737, CC BY 4.0,
+# file coverdata.json, field "size"). Columns, separated by tabs: v (points), k (block size), t (covered subsets' size),
+# the record (a number of blocks), and the case it comes from. Numbers only: the repository's coverings are not copied here.
+# The table moves: a covering that beats this snapshot may not beat the repository's live entry (hive/charter.md).
+24	6	4	784	C(24,6,4), lower bound 720
+25	6	4	992	C(25,6,4), lower bound 925
+26	6	4	1152	C(26,6,4), lower bound 1040
+29	6	4	1802	C(29,6,4), lower bound 1653
+30	6	4	2171	C(30,6,4), lower bound 1830

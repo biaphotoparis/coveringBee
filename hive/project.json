@@ -1,0 +1,72 @@
+{
+ "protocol": 1,
+ "project": "cover",
+ "repo": "biaphotoparis/coveringBee",
+ "branch": "hive",
+ "published": "main",
+ "paused": true,
+ "tasks": "hive/tasks.jsonl",
+ "check": "python3 -I -B bee/judge/cover.py",
+ "protected": [
+  "bee/**",
+  ".github/**",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "LICENSE",
+  ".gitignore",
+  ".gitattributes"
+ ],
+ "backoff_hours": 0,
+ "deal_hours": 12,
+ "members": {
+  "only": [
+   344129072
+  ],
+  "min_account_age_days": 0,
+  "all_trusted": true,
+  "deals_per_day": 50
+ },
+ "models": [
+  "claude-fable-5-2",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "claude-haiku-5-5"
+ ],
+ "limits": {
+  "files": 1,
+  "file_bytes": 2097152,
+  "line_bytes": 100,
+  "changed_lines": 20000
+ },
+ "cutter": {
+  "open": 6
+ },
+ "judge": {
+  "kind": "common",
+  "options_task": "cover-0001",
+  "repetitions": 2,
+  "timeout_seconds": 600,
+  "metrics": [
+   "suspects",
+   "outputs_compared",
+   "value_excess_blocks",
+   "base_excess_blocks",
+   "sure_excess_blocks",
+   "worse_excess_blocks"
+  ],
+  "confirm": [
+   "sure_excess_blocks"
+  ],
+  "require": [
+   {
+    "name": "suspects",
+    "max": 0
+   },
+   {
+    "name": "value_excess_blocks",
+    "max": 0
+   }
+  ]
+ }
+}
