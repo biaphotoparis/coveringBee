@@ -46,7 +46,7 @@
   "kind": "common",
   "options_task": "cover-0001",
   "repetitions": 2,
-  "timeout_seconds": 600,
+  "timeout_seconds": 180,
   "metrics": [
    "suspects",
    "outputs_compared",
