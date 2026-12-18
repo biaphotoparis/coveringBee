@@ -137,7 +137,7 @@ jobs:
       - name: The verifier's and the plug-in's tests
         run: |
           set -euo pipefail
-          HIVE_JUDGE="/protocol/tools/judge" python3 -I -B tip/bee/judge/test_cover.py
+          HIVE_JUDGE="$GITHUB_WORKSPACE/protocol/tools/judge" python3 -I -B tip/bee/judge/test_cover.py
       - name: The project's own check, on every covering of covers/
         run: |
           set -euo pipefail
@@ -146,4 +146,4 @@ jobs:
         run: |
           set -euo pipefail
           mkdir work
-          python3 -I -B tip/bee/judge/judge_check.py "/protocol" "/tip" "/work"
+          python3 -I -B tip/bee/judge/judge_check.py "$GITHUB_WORKSPACE/protocol" "$GITHUB_WORKSPACE/tip" "$GITHUB_WORKSPACE/work"
