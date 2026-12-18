@@ -20,15 +20,20 @@ The architect's answers to the three questions that came first:
 
 ## What counts as progress
 
-A covering accepted by the judge for its task's case: its number of blocks is at least one below the record that
-`bee/judge/records.tsv` holds for that case. The judge's figure is `excess_blocks`: the number of blocks less (the
-record less one); 0 or less beats the record. It is an exact figure (the plug-in's `EXACT`): the same whole number at
-each of the judge's repetitions, and the hive keeps the candidate's value, `value_excess_blocks`, and the tip's,
-`base_excess_blocks`. Every task's goal is `value_excess_blocks` at most 0 with `sure_excess_blocks` at least 1 (the
-candidate's excess below the tip's), and the project requires `value_excess_blocks` at most 0 of every acceptance
-(`judge.require`), whatever a task says: a task that asks less than beating the record cannot be met. A case already
-beaten here can be asked again with the same goal: the candidate must then beat the tip's covering as well as the
-record. There is no floor to measure: the figure is a count, and one block fewer is a step.
+A covering accepted by the judge for its task's case: a covering of the case (every set of 4 points in a block, checked
+exactly) with at most the number of blocks its task asks, and fewer blocks than the tip's. The work is a ladder toward the
+records: a task is a rung, and each rung asks fewer blocks than the one before. The judge's figure is `excess_blocks`: the
+number of blocks less (the record less one); 0 or less beats the record. It is an exact figure (the plug-in's `EXACT`): the
+same whole number at each of the judge's repetitions, and the hive keeps the candidate's value, `value_excess_blocks`, and
+the tip's, `base_excess_blocks`. A task's goal is `value_excess_blocks` at most its rung's, with `sure_excess_blocks` at
+least 1 (the candidate's excess below the tip's). The last rung of a case, 0, beats the record; the aim of the project
+stays to beat the records. The project requires nothing of `value_excess_blocks` of every acceptance (no `judge.require`
+on it), so that a rung above the record can be accepted. There is no floor to measure: the figure is a count, and the
+rungs are chosen, not measured. The first rungs are a third of the way, in blocks, from the starting file's size to the
+record, a guess nothing has measured yet: 1157 blocks for v=24, 1396 for v=25, 1643 for v=26, 2598 for v=29 and 3039 for
+v=30. After an accepted rung, the next one for the case is a third of the way again from the tip's size to the record,
+until the rung asks to beat it. A rung that many members fail on is a guess too high: the architect
+lowers it, by a new task, and it is no failure of the members.
 
 **An acceptance here is not an entry in the repository.** The records are the sizes in the La Jolla Covering
 Repository's frozen copy of 2024-03-04 (Zenodo record 10779737, licence CC BY 4.0), and the live repository may have
@@ -51,9 +56,10 @@ member chooses; nobody uploads anything in the project's name without it.
 ## Directions, in order
 
 1. The published tasks, each on its own file: several members can work at once.
-2. When a task is done or closed after many refusals, a new case beside it (another v, or another k or t that the
+2. When a rung is accepted, the next rung of its case, as above, until a rung asks to beat the record.
+3. When a task is done or closed after many refusals, a new case beside it (another v, or another k or t that the
    verifier takes), once a maintainer has added its record to `bee/judge/records.tsv` from the repository's copy.
-3. A case already beaten, asked again for one block fewer, with the same goal.
+4. A case already beaten, asked again for one block fewer.
 
 ## What counts as a worker's own work
 
@@ -62,8 +68,9 @@ member chooses; nobody uploads anything in the project's name without it.
 - **Never blocks copied** from the repository's pages (its covering files), from a paper's data, or from anyone else's
   file, whole or as a start: improving another person's covering by a block is their result polished, not a new one.
   A start from the project's own tip (a covering the hive accepted earlier, or the starting file) is fine.
-- The search runs on the member's own machine, in any language. The project's own files run only in its sandbox
-  (`AGENTS.md`).
+- The search runs in the project's sandbox, as the hive's worker guide asks of every worker: a program the member's agent
+  writes, in Python 3 or C (the sandbox holds both), compiled and run there, within its caps (2 processors, 2 GB, no
+  network, the task's time). The project's own files run only in that sandbox (`AGENTS.md`).
 
 ## What is never a task
 
@@ -71,12 +78,12 @@ member chooses; nobody uploads anything in the project's name without it.
 - A case whose record equals its proven lower bound (v=27 and v=28 here): it cannot be beaten.
 - A case outside what the verifier takes (v up to 64, k up to 12, t up to 6, at most 5,000,000 sets of t points).
 - A change to anything but the one covering file a task names.
-- A goal below the record: every goal asks to beat it.
+- A rung that is not below the tip's size: every goal asks fewer blocks than the tip, and a rung is not below the record's.
 
 ## For the cutter
 
 - A new task names one case in its option `cover` (`v<v>k<k>t<t>`), one file `covers/v<v>k<k>t<t>.txt` that the tip
-  holds (the maintainers add a valid starting covering with the record line), the goal of the published tasks word for
-  word, and a context in the published tasks' words with the case's record and lower bound.
+  holds (the maintainers add a valid starting covering with the record line), the goal of a rung (`value_excess_blocks` at most the rung's excess, with `sure_excess_blocks` at least 1, the rung a
+  third of the way from the tip's size to the record and never at or above the tip's), and a context in the published tasks' words with the case's record and lower bound.
 - The cutter adds no record and no file: `bee/` and the starting files are the maintainers'.
 - A person reads each cut before it lands (the architect's account is not in the published branch's bypass list).

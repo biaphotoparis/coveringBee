@@ -11,8 +11,8 @@ extra blocks, the extras random distinct blocks drawn here (seeded), never a cov
 the tip whose file and records.tsv are set to them, with a TEST record between them:
   - the tip (N + 30 blocks, the covering plus 30 extras, under the test record N + 1) against itself: judged correct,
     its goal not met (not better than the tip);
-  - the covering of N blocks (excess 0 under that record): correct, sure, its goal and the project's requirements met;
-  - the covering plus 20 extras (better than the tip, above the record): correct, its goal not met;
+  - the covering of N blocks (excess 0 under that record): correct, sure, its goal (a rung of excess 10) and the project's requirements met;
+  - the covering plus 20 extras (better than the tip, above the rung): correct, its goal not met;
   - the covering without its last block: refused (code 1), a subset of t points in no block;
   - under a record the tip already beats (the tip: N + 10 blocks, test record N + 21, so its excess is -10): a covering of
     N + 20 blocks beats the record but not the tip, refused by sure_excess_blocks alone; the covering of N blocks beats
@@ -29,6 +29,7 @@ import shutil
 import sys
 
 CASE = "v24k6t4"
+RUNG = 10   # a test rung: the made covering of N blocks (excess 0) meets it, N + 20 blocks (excess 20) does not
 
 
 def load(name, path):
@@ -90,6 +91,11 @@ def main(hive_root, tip, work):
         settings = json.load(f)["judge"]
     with open(os.path.join(tip, "hive", "tasks.jsonl"), encoding="utf-8") as f:
         task = next(t_ for t_ in map(json.loads, f) if (t_.get("options") or {}).get("cover") == CASE)
+    # The goal as the published tasks have it: a rung (value_excess_blocks at most RUNG), better than the tip. The made
+    # candidates are judged under test records, so the rung here is a test one, between the covering's excess (0) and
+    # the worse covering's (20).
+    task = dict(task, goal={"kind": "metric", "name": "value_excess_blocks", "max": RUNG,
+                            "and": [{"name": "sure_excess_blocks", "min": 1}]})
     rng = random.Random("coveringBee judge check")
     start = start_covering(cover, v, k, t, rng)
     n = len(start)
