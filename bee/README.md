@@ -30,7 +30,8 @@ the same figure.
   judge's image, `hive measure`, the judge check), it gives the plug-in the options of the task `judge.options_task`
   names in `hive/project.json` (cover-0001, case v24k6t4). Its figure is `excess_blocks`, the number of blocks less
   (the record less one), exact (`EXACT`): the hive keeps `value_excess_blocks` and `base_excess_blocks`, and a task's goal
-  is `value_excess_blocks` at most 0 with `sure_excess_blocks` at least 1. Refused: a file that is not a covering of its
+  is `value_excess_blocks` at most its rung (a rung of 0 beats the record; a higher one is a step toward it) with
+  `sure_excess_blocks` at least 1 (fewer blocks than the tip). Refused: a file that is not a covering of its
   case, with the verifier's reason. A tip whose own file is not a covering is a failure to judge, not a refusal.
 - `judge/test_cover.py`: the tests (each refusal, the covering test against a brute-force test on random small cases,
   the plug-in with the hive's judge modules when `HIVE_JUDGE` names them).
@@ -47,7 +48,7 @@ the same figure.
 
 Two forms, the same as for every project of the hive:
 
-- **The image** (`sandbox/Dockerfile`): Ubuntu and Python 3. `AGENTS.md` gives the two commands: build the image (with
+- **The image** (`sandbox/Dockerfile`): Ubuntu and Python 3, no compiler: it checks a covering, it is not where to search. `AGENTS.md` gives the two commands: build the image (with
   network; it holds nothing of the project), then run the check in it without network, the clone mounted read-only.
 - **Without Docker** (`sandbox/sans-docker.sh <command>`, Linux): no network, none of your environment, an empty home;
   the work tree is the one writable place, but for its guarded paths, read-only there: `.git` (its history only),
