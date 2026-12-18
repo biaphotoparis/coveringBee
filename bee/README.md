@@ -48,7 +48,7 @@ the same figure.
 
 Two forms, the same as for every project of the hive:
 
-- **The image** (`sandbox/Dockerfile`): Ubuntu and Python 3, no compiler: it checks a covering, it is not where to search. `AGENTS.md` gives the two commands: build the image (with
+- **The image** (`sandbox/Dockerfile`): Ubuntu, Python 3 and a C compiler (`gcc`): it checks a covering, and it is where a search is compiled and run. `AGENTS.md` gives the two commands: build the image (with
   network; it holds nothing of the project), then run the check in it without network, the clone mounted read-only.
 - **Without Docker** (`sandbox/sans-docker.sh <command>`, Linux): no network, none of your environment, an empty home;
   the work tree is the one writable place, but for its guarded paths, read-only there: `.git` (its history only),

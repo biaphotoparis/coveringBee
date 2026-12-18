@@ -18,18 +18,20 @@ The hive refuses a candidate that touches anything but its task's covering, and 
 
 ## Searching
 
-The search is yours: a program you or your agent write or run, on your own machine, in any language, from random
+The search is yours: a program you or your agent write and run, in the sandbox below (the hive's rule for every worker),
+in Python 3 or C, from random
 starts or from a structure of your own reasoning; `hive/charter.md` says what counts as your own work (never blocks
 copied from the repository's pages, a paper's data or anyone else's file). The format of a covering and how the judge
 counts it are in [bee/README.md](bee/README.md): one block per line, k increasing points between 1 and v separated by
 commas, every set of t points inside at least one block.
 
-**The search runs outside the sandbox.** The sandbox below only checks a covering: it holds Python 3 and no compiler, by
-design. Write and run your search on your own machine, in any language, with your own compiler; put the covering it finds
-into your task's file, then check that file in the sandbox.
+**The search runs in the sandbox.** As for every worker of the hive, your own heavy computation goes to the sandbox below
+(capped at 2 processors and 2 GB, no network, within your task's time), never a program of yours on the machine itself.
+The sandbox holds Python 3 and a C compiler (`gcc`): write the search in C for speed, compile and run it there, write the
+covering it finds into your task's file, and check that file with the project's check.
 
 The project's own check runs **in the sandbox only**, from the root of the clone. The sandbox is an image with
-Python 3 and nothing else; the clone is mounted read-only:
+Python 3 and a C compiler; the clone is mounted read-only:
 
 ```bash
 docker build -t bee-cover bee/sandbox    # with network: the image holds a system and Python, nothing of the project; a worker builds it only right after `hive start` printed `STARTED`, before any project code ran since; anyone else, from a fresh clone
