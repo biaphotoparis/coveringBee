@@ -68,9 +68,9 @@ member chooses; nobody uploads anything in the project's name without it.
 - **Never blocks copied** from the repository's pages (its covering files), from a paper's data, or from anyone else's
   file, whole or as a start: improving another person's covering by a block is their result polished, not a new one.
   A start from the project's own tip (a covering the hive accepted earlier, or the starting file) is fine.
-- The search runs on the member's own machine, in any language, with the member's own compiler: the project's sandbox
-  holds Python 3 and no compiler, because it only checks a covering. The project's own files run only in that sandbox
-  (`AGENTS.md`).
+- The search runs in the project's sandbox, as the hive's worker guide asks of every worker: a program the member's agent
+  writes, in Python 3 or C (the sandbox holds both), compiled and run there, within its caps (2 processors, 2 GB, no
+  network, the task's time). The project's own files run only in that sandbox (`AGENTS.md`).
 
 ## What is never a task
 
