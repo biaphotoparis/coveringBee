@@ -24,7 +24,10 @@
   "min_account_age_days": 90,
   "all_trusted": false,
   "deals_per_day": 5,
-  "most_active": 20
+  "most_active": 20,
+  "trusted": [
+   344129072
+  ]
  },
  "models": [
   "claude-fable-5-2",
